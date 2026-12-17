@@ -1,0 +1,218 @@
+# FinOpsFlow – System Architecture
+
+**Project:** Cloud Cost Intelligence & Unit Economics Engine  
+**Version:** 1.0  
+**Status:** Architecture Design  
+**Development Period:** December 17, 2026 – January 5, 2027
+
+---
+
+## 1. Architecture Overview
+
+FinOpsFlow follows a modular data engineering and analytics architecture designed to transform cloud billing records from multiple providers into standardized financial information.
+
+The system consists of seven major layers:
+
+1. Data Sources
+2. Data Ingestion
+3. FOCUS Standardization
+4. Analytical Storage
+5. Data Transformation
+6. Financial Intelligence
+7. Visualization
+
+Each layer has a distinct responsibility and communicates with the next layer through structured data.
+
+## 2. Data Sources
+
+The system will use AI-assisted synthetic datasets representing a fictional SaaS company.
+
+### AWS Billing Data
+Simulates cloud expenditure from services such as:
+- Amazon EC2
+- Amazon S3
+- Amazon RDS
+- AWS Lambda
+
+### Azure Billing Data
+Simulates expenditure from:
+- Azure Virtual Machines
+- Azure Storage
+- Azure SQL Database
+- Azure Networking
+
+### Operational Data
+Contains business activity metrics such as:
+- Daily Active Users (DAU)
+- Business unit
+- Account identifiers
+- Service utilization
+
+All synthetic records will be generated using documented assumptions and reproducible random seeds.
+
+## 3. Data Ingestion Layer
+
+**Technology:** Python, Pandas, PyArrow
+
+Responsibilities:
+
+- Read AWS and Azure billing files.
+- Validate incoming file structures.
+- Handle missing and malformed records.
+- Standardize basic data types.
+- Convert suitable datasets into Parquet format.
+- Maintain separation between raw and processed data.
+
+Raw datasets must remain unchanged during ingestion.
+
+## 4. FOCUS Standardization Layer
+
+**Standard:** FinOps Open Cost and Usage Specification (FOCUS)
+
+Responsibilities:
+
+- Map provider-specific billing fields into common fields.
+- Standardize billing periods and resource identifiers.
+- Normalize cost measurements.
+- Handle currency and unit consistency.
+- Validate required fields and data types.
+
+The normalization engine will use a common schema to represent billing records from both cloud providers.
+
+The `EffectiveCost` field will be a primary measure for downstream financial analysis.
+
+## 5. Analytical Storage Layer
+
+**Technologies:** Apache Parquet, DuckDB and ClickHouse.
+
+DuckDB will initially support local analytical development and SQL-based exploration.
+
+ClickHouse will be used for the specified large-scale performance benchmark.
+
+Responsibilities:
+
+- Store normalized billing records.
+- Support analytical SQL queries.
+- Aggregate costs by date, account and service category.
+- Evaluate query execution performance.
+
+The performance acceptance target specified by the company is aggregating monthly EffectiveCost over 10 million records in less than one second in ClickHouse.
+
+This target will be tested and measured rather than assumed.
+
+## 6. Data Transformation Layer
+
+Technology:dbt and SQL
+
+Responsibilities:
+
+- Build reusable transformation models.
+- Create fact and dimension tables.
+- Aggregate expenditure by day.
+- Aggregate expenditure by account.
+- Aggregate expenditure by service category.
+- Implement data quality tests.
+- Prepare analytical datasets for financial modelling.
+
+Proposed analytical models:
+
+- `fact_cloud_cost`
+- `fact_daily_active_users`
+- `dim_account`
+- `dim_cloud_provider`
+- `dim_service`
+- `dim_business_unit`
+
+## 7. Financial Intelligence Layer
+
+**Technology:** Python, SQL and Scikit-learn
+
+### 7.1 Unit Economics
+
+Integrate cloud expenditure with Daily Active User data.
+
+Calculate:
+
+- Total cloud expenditure.
+- Cost per active user.
+- Provider-wise expenditure.
+- Service-wise expenditure.
+- Business-unit expenditure.
+
+### 7.2 Shared Cost Allocation
+
+Shared infrastructure expenditure will be allocated using documented allocation rules.
+
+Possible allocation drivers include:
+- Active user share.
+- Resource consumption.
+- API usage.
+
+The chosen allocation method will depend on the availability and quality of operational data.
+
+### 7.3 Anomaly Detection
+
+Implement an algorithmic expenditure monitoring system.
+
+Isolation Forest will be evaluated as a candidate model.
+
+The system will identify unusual expenditure patterns and support investigation of potential cost spikes.
+
+A webhook integration will be developed to communicate detected anomalies.
+
+ 8. Visualization Layer
+
+Technology:Apache Superset
+
+The executive dashboard will contain:
+
+- Total cloud expenditure.
+- Monthly expenditure trends.
+- Cloud provider comparisons.
+- Service-category expenditure.
+- Cost per active user.
+- Business-unit cost allocation.
+- Anomaly investigation.
+
+A Sankey visualization will illustrate how overall cloud expenditure flows through business units and ultimately into unit economics.
+
+## 9. Data Flow
+
+The overall processing sequence is:
+
+1. Generate synthetic source datasets.
+2. Ingest raw billing files using Python.
+3. Validate incoming data.
+4. Normalize billing records into a common FOCUS-compatible structure.
+5. Store standardized data in Parquet.
+6. Load and query data using the analytical database.
+7. Transform data using dbt.
+8. Integrate operational metrics.
+9. Calculate financial KPIs and allocated costs.
+10. Detect unusual expenditure patterns.
+11. Present analytical results through Superset.
+
+## 10. Engineering Principles
+
+FinOpsFlow will follow these principles:
+
+- Modular development.
+- Reproducible data generation.
+- Separation of raw and processed data.
+- Transparent financial calculations.
+- Data quality validation.
+- Reusable SQL transformations.
+- Version-controlled development.
+- Measured performance.
+- Explicit documentation of assumptions.
+
+## 11. Scope and Limitations
+
+The initial implementation uses synthetic data rather than actual customer billing exports.
+
+The project will simulate multi-cloud billing structures and demonstrate the analytical workflow.
+
+It will not claim direct integration with production cloud accounts or official certification.
+
+Any unsupported FOCUS fields or simulated provider-specific attributes will be documented explicitly.
+
