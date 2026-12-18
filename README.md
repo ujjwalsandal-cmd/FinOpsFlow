@@ -177,3 +177,13 @@ Testing and documentation.
 Every development stage will be version-controlled through meaningful GitHub commits.
 
 Note: This is an academic and professional development implementation using synthetic data. It does not represent actual cloud-provider billing records or an officially certified FinOps platform.
+
+## AWS Billing Analytics
+
+FinOpsFlow's AWS billing dataset provides a clearly identified synthetic view of Nexora Cloud's 2026 usage across Amazon EC2, Amazon S3, Amazon RDS, and AWS Lambda. Daily resource-level records include billing periods, usage quantities and units, illustrative unit prices, costs, account and resource identifiers, business units, and environments. The dataset supports repeatable analysis and engineering experiments; it is not a production export or an actual AWS Cost and Usage Report.
+
+The data is available in CSV and Parquet. CSV makes records easy to inspect and exchange with common tools. Parquet stores typed, columnar data efficiently for analytical workloads and local query engines. Both formats describe the same synthetic records, while anomaly ground-truth labels are stored separately from billing features.
+
+Cloud expenditure analysis can compare daily and monthly totals by account, business unit, environment, and service. Service-level spending patterns help distinguish compute-hour usage, monthly S3 storage allocation, database capacity, and Lambda request activity. These views support investigation of cost changes and resource consumption without implying that synthetic rates match current AWS prices.
+
+Cost optimisation objectives include identifying sustained growth, unusually high usage, and potential underutilisation while preserving the service requirements of each environment. Future analytical improvements include joining cloud costs to customer activity, calculating unit economics, refining shared-cost allocation, evaluating anomaly-detection methods, and presenting trends in an executive dashboard. FOCUS normalization will be implemented and validated separately.
