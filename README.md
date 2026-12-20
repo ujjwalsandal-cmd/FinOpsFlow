@@ -187,3 +187,11 @@ The data is available in CSV and Parquet. CSV makes records easy to inspect and 
 Cloud expenditure analysis can compare daily and monthly totals by account, business unit, environment, and service. Service-level spending patterns help distinguish compute-hour usage, monthly S3 storage allocation, database capacity, and Lambda request activity. These views support investigation of cost changes and resource consumption without implying that synthetic rates match current AWS prices.
 
 Cost optimisation objectives include identifying sustained growth, unusually high usage, and potential underutilisation while preserving the service requirements of each environment. Future analytical improvements include joining cloud costs to customer activity, calculating unit economics, refining shared-cost allocation, evaluating anomaly-detection methods, and presenting trends in an executive dashboard. FOCUS normalization will be implemented and validated separately.
+
+## Azure Billing Analytics
+
+FinOpsFlow’s Azure billing dataset models Nexora Cloud’s synthetic daily usage during 2026 across Azure Virtual Machines, Blob Storage, Azure SQL Database, and Azure Functions. It covers 20 configured resources in three fictional subscriptions and includes business-unit and environment metadata. The records are illustrative and are not exports from live Azure subscriptions.
+
+The schema retains Azure usage-detail concepts such as `SubscriptionId`, ARM-formatted `ResourceId`, `ResourceGroup`, `MeterCategory`, `MeterSubCategory`, `MeterName`, `Quantity`, `UnitOfMeasure`, `EffectivePrice`, `PretaxCost`, and `BillingCurrency`. CSV supports inspection and exchange; Parquet supports typed, columnar analysis. Anomaly ground-truth labels are stored separately from model features.
+
+Meter quantities reflect each service: VM and SQL compute use hours, Blob storage uses daily prorated `GB/Month`, and Functions executions use millions of executions. Pretax cost is calculated as quantity multiplied by effective price, with USD billing-currency cost equal to pretax cost. These records support expenditure comparisons by service, subscription, business unit, and environment. Future work can join cloud costs to customer activity, refine unit economics and allocation, improve anomaly analysis, and combine provider data after separate FOCUS normalization and validation.
