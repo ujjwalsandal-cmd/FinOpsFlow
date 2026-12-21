@@ -195,3 +195,7 @@ FinOpsFlow’s Azure billing dataset models Nexora Cloud’s synthetic daily usa
 The schema retains Azure usage-detail concepts such as `SubscriptionId`, ARM-formatted `ResourceId`, `ResourceGroup`, `MeterCategory`, `MeterSubCategory`, `MeterName`, `Quantity`, `UnitOfMeasure`, `EffectivePrice`, `PretaxCost`, and `BillingCurrency`. CSV supports inspection and exchange; Parquet supports typed, columnar analysis. Anomaly ground-truth labels are stored separately from model features.
 
 Meter quantities reflect each service: VM and SQL compute use hours, Blob storage uses daily prorated `GB/Month`, and Functions executions use millions of executions. Pretax cost is calculated as quantity multiplied by effective price, with USD billing-currency cost equal to pretax cost. These records support expenditure comparisons by service, subscription, business unit, and environment. Future work can join cloud costs to customer activity, refine unit economics and allocation, improve anomaly analysis, and combine provider data after separate FOCUS normalization and validation.
+
+## Billing Data Integrity
+
+AWS and Azure records remain provider-specific until the separate normalization stage. Both generators validate resource-day coverage, service-meter units, configured metadata, and usage-to-cost arithmetic. Anomaly ground-truth labels are stored separately from model features, and CSV/Parquet round trips are checked before output.
