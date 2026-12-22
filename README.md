@@ -199,3 +199,7 @@ Meter quantities reflect each service: VM and SQL compute use hours, Blob storag
 ## Billing Data Integrity
 
 AWS and Azure records remain provider-specific until the separate normalization stage. Both generators validate resource-day coverage, service-meter units, configured metadata, and usage-to-cost arithmetic. Anomaly ground-truth labels are stored separately from model features, and CSV/Parquet round trips are checked before output.
+
+## Development Log — December 22, 2026
+
+Reviewed the project documentation checkpoint and recorded the current boundary between provider-specific billing ingestion and future FOCUS normalization. The AWS and Azure synthetic billing datasets remain separate from production billing, with validation and anomaly labels documented for later analytical work.
